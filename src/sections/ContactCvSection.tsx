@@ -4,7 +4,7 @@ import { Mail, Copy, Check } from "lucide-react";
 import styles from "./ContactCvSection.module.css";
 
 // Import asset
-import elementosPortfolio from "../assets/elementos portfolio.png";
+import elementosPortfolio from "../assets/elementos portfolio.webp";
 
 const softwareSkills = [
   { name: "Adobe Photoshop", level: 90 },

@@ -2,18 +2,19 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import TiltCard from "../components/TiltCard";
+import { useScrollLock } from "../hooks/useSmoothScroll";
 import styles from "./TarotSection.module.css";
 
 // Import small card images
-import locoImg from "../assets/el loco.png";
-import templanzaImg from "../assets/la templanza_1.png";
-import colgadoImgSmall from "../assets/el colgado_1.png";
-import diabloImgSmall from "../assets/el diablo_1.png";
+import locoImg from "../assets/el loco.webp";
+import templanzaImg from "../assets/la templanza_1.webp";
+import colgadoImgSmall from "../assets/el colgado_1.webp";
+import diabloImgSmall from "../assets/el diablo_1.webp";
 
 // Import large card images
-import colgadoImgLarge from "../assets/El_Colgado.png";
-import diabloImgLarge from "../assets/El_Diablo.png";
-import recurso18Img from "../assets/Recurso 18.png"; // Frame/Layout element
+import colgadoImgLarge from "../assets/El_Colgado.webp";
+import diabloImgLarge from "../assets/El_Diablo.webp";
+import recurso18Img from "../assets/Recurso 18.webp"; // Frame/Layout element
 
 const cards = [
   {
@@ -58,6 +59,7 @@ const deckVariants = {
 
 export default function TarotSection() {
   const [selectedCard, setSelectedCard] = useState<typeof cards[0] | null>(null);
+  useScrollLock(selectedCard !== null);
 
   return (
     <section id="tarot" className={styles.tarotSection}>

@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import useSmoothScroll from "./hooks/useSmoothScroll";
 import Navigation from "./components/Navigation";
 
@@ -18,7 +19,7 @@ export default function App() {
   useSmoothScroll();
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {/* Background SVG Grain Noise */}
       <div className="noise-overlay" />
 
@@ -38,6 +39,6 @@ export default function App() {
         <EditorialSection />
         <ContactCvSection />
       </main>
-    </>
+    </MotionConfig>
   );
 }

@@ -3,8 +3,8 @@ import TiltCard from "../components/TiltCard";
 import styles from "./MerchSection.module.css";
 
 // Import merch assets
-import tshirt1 from "../assets/3.png"; // Gato t-shirt mockup
-import tshirt2 from "../assets/3.2.png"; // Oso t-shirt mockup
+import tshirt1 from "../assets/3.webp"; // Gato t-shirt mockup
+import tshirt2 from "../assets/3.2.webp"; // Oso t-shirt mockup
 
 export default function MerchSection() {
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);

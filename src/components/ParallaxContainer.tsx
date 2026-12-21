@@ -20,7 +20,7 @@ export default function ParallaxContainer({ children, className = "", speed = 0.
   const yRange = useTransform(scrollYProgress, [0, 1], [100 * speed, -100 * speed]);
   
   // Smooth the transform to avoid jitters
-  const y = useSpring(yRange, { stiffness: 100, damping: 25, mass: 0.5 });
+  const y = useSpring(yRange, { stiffness: 180, damping: 30, mass: 0.4 });
 
   return (
     <motion.div ref={ref} style={{ y }} className={className}>

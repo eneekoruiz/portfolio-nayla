@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./EditorialSection.module.css";
 
 // Import magazine mockup assets
-import mock1 from "../assets/revista mockup 1-3.png";
-import mock2 from "../assets/3_1.png";
-import mock3 from "../assets/Magazine-Mockup-Presentation-vol9.png";
-import mock4 from "../assets/2.png";
+import mock1 from "../assets/revista mockup 1-3.webp";
+import mock2 from "../assets/3_1.webp";
+import mock3 from "../assets/Magazine-Mockup-Presentation-vol9.webp";
+import mock4 from "../assets/2.webp";
 
 const slides = [
   { id: 1, src: mock1, label: "Revista Mockup I · Spreads Abiertos" },
@@ -17,14 +17,19 @@ const slides = [
 ];
 
 export default function EditorialSection() {
-  const [current, setCurrent] = useState(0);
+  const [[current, direction], setSlide] = useState([0, 1]);
+
+  // Precarga las maquetas para que el cambio no muestre huecos
+  useEffect(() => {
+    slides.forEach((s) => { new Image().src = s.src; });
+  }, []);
 
   const nextSlide = () => {
-    setCurrent((prev) => (prev + 1) % slides.length);
+    setSlide(([prev]) => [(prev + 1) % slides.length, 1]);
   };
 
   const prevSlide = () => {
-    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+    setSlide(([prev]) => [(prev - 1 + slides.length) % slides.length, -1]);
   };
 
   return (
@@ -109,13 +114,19 @@ export default function EditorialSection() {
           </div>
 
           <div className={styles.viewport}>
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" custom={direction} initial={false}>
               <motion.div
                 key={current}
-                initial={{ opacity: 0, x: 70 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -70 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                custom={direction}
+                variants={{
+                  enter: (dir: number) => ({ opacity: 0, x: 70 * dir }),
+                  center: { opacity: 1, x: 0 },
+                  exit: (dir: number) => ({ opacity: 0, x: -70 * dir })
+                }}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className={styles.slideFrame}
               >
                 <img src={slides[current].src} alt={slides[current].label} className={styles.slideImage} />

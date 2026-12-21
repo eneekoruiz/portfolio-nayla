@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { scrollToId, useScrollLock } from "../hooks/useSmoothScroll";
 import styles from "./Navigation.module.css";
 
 const sections = [
@@ -18,6 +19,8 @@ const sections = [
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+
+  useScrollLock(isOpen);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,10 +43,8 @@ export default function Navigation() {
 
   const scrollToSection = (id: string) => {
     setIsOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    // Espera a que se libere el bloqueo del menú móvil antes de desplazar
+    requestAnimationFrame(() => scrollToId(id));
   };
 
   return (
@@ -86,7 +87,7 @@ export default function Navigation() {
             initial={{ opacity: 0, y: "-100%" }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: "-100%" }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className={styles.mobileOverlay}
           >
             <div className={styles.mobileContainer}>
@@ -102,7 +103,7 @@ export default function Navigation() {
                   <motion.button
                     initial={{ opacity: 0, x: -50 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 + 0.2, duration: 0.4 }}
+                    transition={{ delay: index * 0.025 + 0.08, duration: 0.3 }}
                     key={sec.id}
                     onClick={() => scrollToSection(sec.id)}
                     className={`${styles.mobileLink} ${activeSection === sec.id ? styles.activeMobile : ""}`}

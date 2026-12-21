@@ -5,12 +5,12 @@ import TiltCard from "../components/TiltCard";
 import styles from "./BrandingSection.module.css";
 
 // Import branding assets
-import tarjetas1 from "../assets/tarjetas 1.png";
-import tarjetas2 from "../assets/tarjetas 2.png";
-import cinta1 from "../assets/cinta1.png";
-import cinta2 from "../assets/cinta2.png";
-import lata1 from "../assets/lata1.png";
-import lata2 from "../assets/lata2.png";
+import tarjetas1 from "../assets/tarjetas 1.webp";
+import tarjetas2 from "../assets/tarjetas 2.webp";
+import cinta1 from "../assets/cinta1.webp";
+import cinta2 from "../assets/cinta2.webp";
+import lata1 from "../assets/lata1.webp";
+import lata2 from "../assets/lata2.webp";
 
 export default function BrandingSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -22,11 +22,11 @@ export default function BrandingSection() {
   });
 
   // Map scroll progress to horizontal translation (X) for tapes with wider range (-400px to 400px)
-  const xTape1Range = useTransform(scrollYProgress, [0, 1], [-350, 250]);
-  const xTape2Range = useTransform(scrollYProgress, [0, 1], [250, -350]);
+  const xTape1Range = useTransform(scrollYProgress, [0, 1], [-160, 160]);
+  const xTape2Range = useTransform(scrollYProgress, [0, 1], [160, -160]);
 
   // Spring smoothers for scroll-bound elements to give them premium lag physics
-  const springConfig = { damping: 25, stiffness: 45, mass: 0.6 };
+  const springConfig = { damping: 30, stiffness: 140, mass: 0.4 };
   const xTape1 = useSpring(xTape1Range, springConfig);
   const xTape2 = useSpring(xTape2Range, springConfig);
 
@@ -66,13 +66,17 @@ export default function BrandingSection() {
       {/* Horizontal Sliding Tapes Showcase (Now with spring physics) */}
       <div className={styles.tapesContainer}>
         <motion.div style={{ x: xTape1 }} className={styles.tapeRow}>
-          <img src={cinta1} alt="Tape white" className={styles.tapeImage} />
-          <img src={cinta1} alt="Tape white" className={styles.tapeImage} />
+          <img src={cinta1} alt="" className={styles.tapeImage} />
+          <img src={cinta2} alt="" className={styles.tapeImage} />
+          <img src={cinta1} alt="" className={styles.tapeImage} />
+          <img src={cinta2} alt="" className={styles.tapeImage} />
         </motion.div>
         
         <motion.div style={{ x: xTape2 }} className={styles.tapeRow}>
-          <img src={cinta2} alt="Tape black" className={styles.tapeImage} />
-          <img src={cinta2} alt="Tape black" className={styles.tapeImage} />
+          <img src={cinta2} alt="" className={styles.tapeImage} />
+          <img src={cinta1} alt="" className={styles.tapeImage} />
+          <img src={cinta2} alt="" className={styles.tapeImage} />
+          <img src={cinta1} alt="" className={styles.tapeImage} />
         </motion.div>
       </div>
 

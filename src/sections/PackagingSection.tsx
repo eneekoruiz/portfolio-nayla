@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import styles from "./PackagingSection.module.css";
 
 // Import packaging assets
-import dulceMockup from "../assets/dulce con fondo jpg.jpg";
-import cervezaMockup from "../assets/cerveza con fondojpg.jpg";
-import estudioMockup from "../assets/prueba1-Cámara 2.jpg";
-import elementosAazul from "../assets/elementos aazul.png"; // Grecian design framing
+import dulceMockup from "../assets/dulce con fondo jpg.webp";
+import cervezaMockup from "../assets/cerveza con fondojpg.webp";
+import estudioMockup from "../assets/prueba1-Cámara 2.webp";
+import elementosAazul from "../assets/elementos aazul.webp"; // Grecian design framing
 
 // Import Greek vector ornaments
 import r15 from "../assets/Recurso 15.png";

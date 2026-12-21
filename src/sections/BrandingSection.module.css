@@ -56,13 +56,16 @@
 }
 
 .tapeRow {
+  align-self: center;
+  flex-shrink: 0;
+  gap: var(--space-xl);
   display: flex;
   white-space: nowrap;
   width: max-content;
 }
 
 .tapeImage {
-  height: 90px;
+  height: 260px;
   width: auto;
   object-fit: cover;
   opacity: 0.95;
@@ -71,7 +74,7 @@
 
 @media (max-width: 768px) {
   .tapeImage {
-    height: 60px;
+    height: 150px;
   }
 }
 
@@ -122,6 +125,7 @@
 
 .mockupImage {
   width: 100%;
+  padding: var(--space-md);
   height: auto;
   display: block;
 }
