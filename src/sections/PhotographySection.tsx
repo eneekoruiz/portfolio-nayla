@@ -40,7 +40,7 @@ export default function PhotographySection() {
     <section id="photography" className={styles.photoSection}>
       {/* Background Graphic elements */}
       <div className={styles.bgGraphic}>
-        <img src={elementosPortfolio1} alt="" />
+        <img loading="lazy" decoding="async" src={elementosPortfolio1} alt="" />
       </div>
 
       <div className={styles.container}>
@@ -68,7 +68,7 @@ export default function PhotographySection() {
 
           <div className={styles.introRight}>
             <div className={styles.stickerContainer}>
-              <img src={manipulated3} alt="Star sticker" className={styles.starSticker} />
+              <img loading="lazy" decoding="async" src={manipulated3} alt="Star sticker" className={styles.starSticker} />
               <span className="text-caption-mono" style={{ fontSize: "0.7rem", display: "block", marginTop: "0.5rem" }}>
                 ESTRELLA STICKER
               </span>
@@ -119,7 +119,7 @@ export default function PhotographySection() {
                   {photo.type === "manipulated" ? "INTERVENIDA" : "CAPTURA DIRECTA"}
                 </span>
                 <TiltCard intensity={6} enableSheen={true} className={styles.photoCard}>
-                  <img src={photo.src} alt={photo.title} className={styles.photoImg} />
+                  <img loading="lazy" decoding="async" src={photo.src} alt={photo.title} className={styles.photoImg} />
                   <div className={styles.shutterOverlay} />
                 </TiltCard>
               </motion.div>

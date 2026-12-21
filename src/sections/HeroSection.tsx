@@ -100,7 +100,7 @@ export default function HeroSection() {
               transition={{ delay: 0.15, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className={styles.collageFrame}
             >
-              <img src={fotoPortfolio} alt="Collage de portfolio" className={styles.collageImg} />
+              <img src={fotoPortfolio} fetchPriority="high" alt="Collage de portfolio" className={styles.collageImg} />
             </motion.div>
 
             {/* Profile Mockup (Width = 137pt, Height = 140pt, X = 109pt, Y = 48pt) */}

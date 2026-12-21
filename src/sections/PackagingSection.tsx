@@ -31,7 +31,7 @@ export default function PackagingSection() {
     <section id="packaging" className={styles.packagingSection}>
       {/* Background Parallax Graphic Framer */}
       <ParallaxContainer speed={-0.15} className={styles.bgFramer}>
-        <img src={elementosAazul} alt="" />
+        <img loading="lazy" decoding="async" src={elementosAazul} alt="" />
       </ParallaxContainer>
 
       <div className={styles.container}>
@@ -71,7 +71,7 @@ export default function PackagingSection() {
                   }}
                   className={styles.stampItem}
                 >
-                  <img src={stamp.src} alt={stamp.name} className={`${styles.stampImg} ${styles[stamp.size]}`} />
+                  <img loading="lazy" decoding="async" src={stamp.src} alt={stamp.name} className={`${styles.stampImg} ${styles[stamp.size]}`} />
                   <span className={styles.stampName}>{stamp.name}</span>
                 </motion.div>
               ))}
@@ -85,7 +85,7 @@ export default function PackagingSection() {
           <div className={styles.mainMockupFrame}>
             <span className="text-caption-mono">FOTOGRAFÍA DE PRODUCTO</span>
             <TiltCard intensity={6} enableSheen={true} className={styles.mainMockupCard}>
-              <img src={estudioMockup} alt="Studio packaging mock" className={styles.mainMockupImage} />
+              <img loading="lazy" decoding="async" src={estudioMockup} alt="Studio packaging mock" className={styles.mainMockupImage} />
             </TiltCard>
           </div>
 
@@ -94,14 +94,14 @@ export default function PackagingSection() {
             <ParallaxContainer speed={0.12} className={styles.secondaryMockup}>
               <span className="text-caption-mono">PRODUCTO I · ENVASE DULCE</span>
               <TiltCard intensity={10} enableSheen={true} className={styles.secondaryMockupCard}>
-                <img src={dulceMockup} alt="Sweet jar packaging mock" className={styles.secondaryMockupImage} />
+                <img loading="lazy" decoding="async" src={dulceMockup} alt="Sweet jar packaging mock" className={styles.secondaryMockupImage} />
               </TiltCard>
             </ParallaxContainer>
 
             <ParallaxContainer speed={-0.08} className={styles.secondaryMockup}>
               <span className="text-caption-mono">PRODUCTO II · CERVEZA ARTESANA</span>
               <TiltCard intensity={10} enableSheen={true} className={styles.secondaryMockupCard}>
-                <img src={cervezaMockup} alt="Beer packaging mock" className={styles.secondaryMockupImage} />
+                <img loading="lazy" decoding="async" src={cervezaMockup} alt="Beer packaging mock" className={styles.secondaryMockupImage} />
               </TiltCard>
             </ParallaxContainer>
           </div>

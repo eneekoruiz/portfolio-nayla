@@ -82,7 +82,7 @@ export default function WorkIndexSection() {
           <div className={styles.ticketWrapper}>
             <span className={`${styles.ticketLabel} text-caption-mono`}>COMPROBANTE / INDICE</span>
             <TiltCard intensity={8} className={styles.ticketCard}>
-              <img src={tiketAsset} alt="Index ticket" className={styles.ticketImage} />
+              <img loading="lazy" decoding="async" src={tiketAsset} alt="Index ticket" className={styles.ticketImage} />
             </TiltCard>
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function WorkIndexSection() {
             }}
             className={styles.floatingPreview}
           >
-            <img src={hoveredItem.img} alt={hoveredItem.title} className={styles.previewImage} />
+            <img loading="lazy" decoding="async" src={hoveredItem.img} alt={hoveredItem.title} className={styles.previewImage} />
           </motion.div>
         )}
       </AnimatePresence>

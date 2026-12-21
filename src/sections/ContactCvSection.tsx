@@ -98,7 +98,7 @@ export default function ContactCvSection() {
             </div>
 
             <div className={styles.cvDecoration}>
-              <img src={elementosPortfolio} alt="" className={styles.decoImage} />
+              <img loading="lazy" decoding="async" src={elementosPortfolio} alt="" className={styles.decoImage} />
             </div>
           </div>
         </div>

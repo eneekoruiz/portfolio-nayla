@@ -23,7 +23,7 @@ const EASE = [0.645, 0.045, 0.355, 1] as const;
 function Half({ src, side }: { src: string; side: "left" | "right" }) {
   return (
     <div className={styles.half}>
-      <img src={src} alt="" draggable={false} className={side === "left" ? styles.imgLeft : styles.imgRight} />
+      <img loading="lazy" decoding="async" src={src} alt="" draggable={false} className={side === "left" ? styles.imgLeft : styles.imgRight} />
     </div>
   );
 }
@@ -115,7 +115,7 @@ export default function MagazineReader() {
           animate={{ x: shown === 0 ? "-25%" : "0%" }}
           transition={{ duration: reduce ? 0 : 1.05, ease: EASE }}
         >
-          {!flip && <img src={spreads[index].src} alt={spreads[index].title} className={styles.full} draggable={false} />}
+          {!flip && <img loading="lazy" decoding="async" src={spreads[index].src} alt={spreads[index].title} className={styles.full} draggable={false} />}
 
           {flip && (
             <>
@@ -168,7 +168,7 @@ export default function MagazineReader() {
         <div className={styles.zoom} role="dialog" aria-modal="true" aria-label={current.title} onClick={() => setZoom(false)}>
           <button className={styles.zoomClose} aria-label="Cerrar" onClick={() => setZoom(false)}><X size={22} /></button>
           <div className={styles.zoomScroll} onClick={(e) => e.stopPropagation()}>
-            <img src={current.src} alt={current.title} />
+            <img loading="lazy" decoding="async" src={current.src} alt={current.title} />
           </div>
         </div>
       )}

@@ -66,17 +66,17 @@ export default function BrandingSection() {
       {/* Horizontal Sliding Tapes Showcase (Now with spring physics) */}
       <div className={styles.tapesContainer}>
         <motion.div style={{ x: xTape1 }} className={styles.tapeRow}>
-          <img src={cinta1} alt="" className={styles.tapeImage} />
-          <img src={cinta2} alt="" className={styles.tapeImage} />
-          <img src={cinta1} alt="" className={styles.tapeImage} />
-          <img src={cinta2} alt="" className={styles.tapeImage} />
+          <img loading="lazy" decoding="async" src={cinta1} alt="" className={styles.tapeImage} />
+          <img loading="lazy" decoding="async" src={cinta2} alt="" className={styles.tapeImage} />
+          <img loading="lazy" decoding="async" src={cinta1} alt="" className={styles.tapeImage} />
+          <img loading="lazy" decoding="async" src={cinta2} alt="" className={styles.tapeImage} />
         </motion.div>
         
         <motion.div style={{ x: xTape2 }} className={styles.tapeRow}>
-          <img src={cinta2} alt="" className={styles.tapeImage} />
-          <img src={cinta1} alt="" className={styles.tapeImage} />
-          <img src={cinta2} alt="" className={styles.tapeImage} />
-          <img src={cinta1} alt="" className={styles.tapeImage} />
+          <img loading="lazy" decoding="async" src={cinta2} alt="" className={styles.tapeImage} />
+          <img loading="lazy" decoding="async" src={cinta1} alt="" className={styles.tapeImage} />
+          <img loading="lazy" decoding="async" src={cinta2} alt="" className={styles.tapeImage} />
+          <img loading="lazy" decoding="async" src={cinta1} alt="" className={styles.tapeImage} />
         </motion.div>
       </div>
 
@@ -87,7 +87,7 @@ export default function BrandingSection() {
           <div className={`${styles.mockupCol} ${styles.offsetDown}`}>
             <span className="text-caption-mono">TARJETA DE PRESENTACIÓN · FRONTAL</span>
             <TiltCard intensity={10} enableSheen={true} className={styles.mockupCard}>
-              <img src={tarjetas1} alt="Business Cards front" className={styles.mockupImage} />
+              <img loading="lazy" decoding="async" src={tarjetas1} alt="Business Cards front" className={styles.mockupImage} />
             </TiltCard>
           </div>
 
@@ -95,7 +95,7 @@ export default function BrandingSection() {
           <div className={`${styles.mockupCol} ${styles.offsetUp}`}>
             <span className="text-caption-mono">TARJETA DE PRESENTACIÓN · RETRO</span>
             <TiltCard intensity={10} enableSheen={true} className={styles.mockupCard}>
-              <img src={tarjetas2} alt="Business Cards back" className={styles.mockupImage} />
+              <img loading="lazy" decoding="async" src={tarjetas2} alt="Business Cards back" className={styles.mockupImage} />
             </TiltCard>
           </div>
         </div>
@@ -110,13 +110,13 @@ export default function BrandingSection() {
           <div className={styles.cansGrid}>
             <ParallaxContainer speed={0.12} className={styles.canContainer}>
               <TiltCard intensity={14} enableSheen={true} className={styles.canCard}>
-                <img src={lata1} alt="Branding beer can 1" className={styles.canImage} />
+                <img loading="lazy" decoding="async" src={lata1} alt="Branding beer can 1" className={styles.canImage} />
               </TiltCard>
             </ParallaxContainer>
             
             <ParallaxContainer speed={-0.08} className={styles.canContainer}>
               <TiltCard intensity={14} enableSheen={true} className={styles.canCard}>
-                <img src={lata2} alt="Branding beer can 2" className={styles.canImage} />
+                <img loading="lazy" decoding="async" src={lata2} alt="Branding beer can 2" className={styles.canImage} />
               </TiltCard>
             </ParallaxContainer>
           </div>

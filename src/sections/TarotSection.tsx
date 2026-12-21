@@ -127,7 +127,7 @@ export default function TarotSection() {
                   className={styles.cardContainer}
                 >
                   <TiltCard intensity={18} enableSheen={true} className={styles.cardTilt}>
-                    <img src={card.imgSmall} alt={card.name} className={styles.cardImage} />
+                    <img loading="lazy" decoding="async" src={card.imgSmall} alt={card.name} className={styles.cardImage} />
                     <div className={styles.cardGlow} />
                   </TiltCard>
                 </motion.div>
@@ -138,7 +138,7 @@ export default function TarotSection() {
 
         {/* Recurso 18 decorative banner/frame */}
         <div className={styles.recursoFrame}>
-          <img src={recurso18Img} alt="" />
+          <img loading="lazy" decoding="async" src={recurso18Img} alt="" />
         </div>
       </div>
 
@@ -166,7 +166,7 @@ export default function TarotSection() {
 
               <div className={styles.modalLayout}>
                 <div className={styles.modalVisual}>
-                  <img src={selectedCard.imgLarge} alt={selectedCard.name} className={styles.modalImage} />
+                  <img loading="lazy" decoding="async" src={selectedCard.imgLarge} alt={selectedCard.name} className={styles.modalImage} />
                 </div>
                 <div className={styles.modalDetails}>
                   <span className="text-caption-mono">EL CONTEXTO</span>

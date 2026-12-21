@@ -26,7 +26,7 @@ export default function TransitionEyeSection() {
           className={styles.imageFrame}
         >
           {/* Main Illustration */}
-          <img src={ilustracionOjo} alt="Ilustración ojo azul" className={styles.eyeImage} />
+          <img loading="lazy" decoding="async" src={ilustracionOjo} alt="Ilustración ojo azul" className={styles.eyeImage} />
           
           {/* Subtle Dark Vignette overlay */}
           <div className={styles.vignetteOverlay} />

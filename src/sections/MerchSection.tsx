@@ -72,7 +72,7 @@ export default function MerchSection() {
                 onMouseLeave={() => setHoveredCard(null)}
               >
                 <TiltCard intensity={5} enableSheen={false} className={styles.shirtCard}>
-                  <img src={tshirt1} alt="Gato plush shirt" className={styles.shirtImg} />
+                  <img loading="lazy" decoding="async" src={tshirt1} alt="Gato plush shirt" className={styles.shirtImg} />
                   
                   {/* Magnifying Loupe lens */}
                   {hoveredCard === "cat" && (
@@ -95,7 +95,7 @@ export default function MerchSection() {
                 onMouseLeave={() => setHoveredCard(null)}
               >
                 <TiltCard intensity={5} enableSheen={false} className={styles.shirtCard}>
-                  <img src={tshirt2} alt="Oso plush shirt" className={styles.shirtImg} />
+                  <img loading="lazy" decoding="async" src={tshirt2} alt="Oso plush shirt" className={styles.shirtImg} />
                   
                   {/* Magnifying Loupe lens */}
                   {hoveredCard === "bear" && (
