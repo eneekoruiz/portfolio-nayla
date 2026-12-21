@@ -3,9 +3,9 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import styles from "./HeroSection.module.css";
 
 // Import assets
-import elementosPortfolio from "../assets/elementos portfolio.png";
-import fotoPortfolio from "../assets/foto de portfolio.png";
-import imgProfile from "../assets/IMG_4559.jpg";
+import elementosPortfolio from "../assets/elementos portfolio.webp";
+import fotoPortfolio from "../assets/foto de portfolio.webp";
+import imgProfile from "../assets/IMG_4559.webp";
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -71,7 +71,7 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className={styles.titleWrapper}
           >
             <h1 className="text-gothic-title">Nayla</h1>
@@ -81,7 +81,7 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
+            transition={{ delay: 0.1, duration: 0.6 }}
             className={styles.descriptionWrapper}
           >
             <p className={`${styles.introText} text-body-clean`}>
@@ -97,17 +97,17 @@ export default function HeroSection() {
             <motion.div
               initial={{ opacity: 0, x: -30, y: 20 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ delay: 0.4, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ delay: 0.15, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className={styles.collageFrame}
             >
-              <img src={fotoPortfolio} alt="Collage de portfolio" className={styles.collageImg} />
+              <img src={fotoPortfolio} fetchPriority="high" alt="Collage de portfolio" className={styles.collageImg} />
             </motion.div>
 
             {/* Profile Mockup (Width = 137pt, Height = 140pt, X = 109pt, Y = 48pt) */}
             <motion.div
               initial={{ opacity: 0, x: 30, y: -20 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ delay: 0.6, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ delay: 0.25, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className={styles.profileFrame}
             >
               <img src={imgProfile} alt="Perfil Nayla Aguado" className={styles.profileImg} />

@@ -26,7 +26,7 @@ export default function TiltCard({ children, className = "", intensity = 15, ena
   const sheenOpacity = useSpring(0, springConfig);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
+    if (!ref.current || window.matchMedia("(hover: none)").matches) return;
     const rect = ref.current.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
@@ -40,6 +40,7 @@ export default function TiltCard({ children, className = "", intensity = 15, ena
   };
 
   const handleMouseEnter = () => {
+    if (window.matchMedia("(hover: none)").matches) return;
     scale.set(1.03);
     shadow.set(0.3);
     sheenOpacity.set(1);

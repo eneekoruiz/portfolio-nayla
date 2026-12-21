@@ -1,18 +1,19 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 import TiltCard from "../components/TiltCard";
+import { scrollToId } from "../hooks/useSmoothScroll";
 import styles from "./WorkIndexSection.module.css";
 
 // Import index ticket asset
-import tiketAsset from "../assets/tiket.png";
+import tiketAsset from "../assets/tiket.webp";
 
 // Import project thumbnails for the interactive hover reveals
-import tarotThumbnail from "../assets/El_Colgado.png";
-import brandingThumbnail from "../assets/tarjetas 1.png";
-import photoThumbnail from "../assets/1.jpg";
-import packagingThumbnail from "../assets/cerveza con fondojpg.jpg";
-import merchThumbnail from "../assets/3.png";
-import editorialThumbnail from "../assets/revista mockup 1-3.png";
+import tarotThumbnail from "../assets/El_Colgado.webp";
+import brandingThumbnail from "../assets/tarjetas 1.webp";
+import photoThumbnail from "../assets/1.webp";
+import packagingThumbnail from "../assets/cerveza con fondojpg.webp";
+import merchThumbnail from "../assets/3.webp";
+import editorialThumbnail from "../assets/revista mockup 1-3.webp";
 
 const indexItems = [
   { id: "tarot", num: "01", title: "CARTAS DE TAROT", tag: "ILUSTRACIÓN DIGITAL", img: tarotThumbnail },
@@ -41,10 +42,7 @@ export default function WorkIndexSection() {
   };
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    scrollToId(id);
   };
 
   return (
@@ -84,7 +82,7 @@ export default function WorkIndexSection() {
           <div className={styles.ticketWrapper}>
             <span className={`${styles.ticketLabel} text-caption-mono`}>COMPROBANTE / INDICE</span>
             <TiltCard intensity={8} className={styles.ticketCard}>
-              <img src={tiketAsset} alt="Index ticket" className={styles.ticketImage} />
+              <img loading="lazy" decoding="async" src={tiketAsset} alt="Index ticket" className={styles.ticketImage} />
             </TiltCard>
           </div>
         </div>
@@ -108,7 +106,7 @@ export default function WorkIndexSection() {
             }}
             className={styles.floatingPreview}
           >
-            <img src={hoveredItem.img} alt={hoveredItem.title} className={styles.previewImage} />
+            <img loading="lazy" decoding="async" src={hoveredItem.img} alt={hoveredItem.title} className={styles.previewImage} />
           </motion.div>
         )}
       </AnimatePresence>

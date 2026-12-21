@@ -4,15 +4,15 @@ import TiltCard from "../components/TiltCard";
 import styles from "./PhotographySection.module.css";
 
 // Import photo assets
-import manipulated1 from "../assets/1.jpg";
-import manipulated2 from "../assets/2-4.jpg";
+import manipulated1 from "../assets/1.webp";
+import manipulated2 from "../assets/2-4.webp";
 import manipulated3 from "../assets/estrella.jpg"; // Small detail star overlay
 
-import raw1 from "../assets/IMG_0103.jpg";
-import raw2 from "../assets/IMG_1101.jpg";
-import raw3 from "../assets/000ad2d9-c484-433d-b699-e5051ace51aa.jpg";
+import raw1 from "../assets/IMG_0103.webp";
+import raw2 from "../assets/IMG_1101.webp";
+import raw3 from "../assets/000ad2d9-c484-433d-b699-e5051ace51aa.webp";
 
-import elementosPortfolio1 from "../assets/elementos portfolio_1.png"; // Backdrop element
+import elementosPortfolio1 from "../assets/elementos portfolio_1.webp"; // Backdrop element
 
 const photoCategories = {
   all: [
@@ -40,7 +40,7 @@ export default function PhotographySection() {
     <section id="photography" className={styles.photoSection}>
       {/* Background Graphic elements */}
       <div className={styles.bgGraphic}>
-        <img src={elementosPortfolio1} alt="" />
+        <img loading="lazy" decoding="async" src={elementosPortfolio1} alt="" />
       </div>
 
       <div className={styles.container}>
@@ -68,7 +68,7 @@ export default function PhotographySection() {
 
           <div className={styles.introRight}>
             <div className={styles.stickerContainer}>
-              <img src={manipulated3} alt="Star sticker" className={styles.starSticker} />
+              <img loading="lazy" decoding="async" src={manipulated3} alt="Star sticker" className={styles.starSticker} />
               <span className="text-caption-mono" style={{ fontSize: "0.7rem", display: "block", marginTop: "0.5rem" }}>
                 ESTRELLA STICKER
               </span>
@@ -105,28 +105,21 @@ export default function PhotographySection() {
               <motion.div
                 key={photo.id}
                 layout
-                initial={{ opacity: 0, scale: 0.94, filter: "blur(12px)", y: 30 }}
-                animate={{ 
-                  opacity: 1, 
-                  scale: 1, 
-                  filter: "blur(0px)", 
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{
+                  opacity: 1,
                   y: 0,
-                  transition: { type: "spring", stiffness: 120, damping: 20, delay: index * 0.05 }
+                  transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: (index % 3) * 0.06 }
                 }}
-                exit={{ 
-                  opacity: 0, 
-                  scale: 0.94, 
-                  filter: "blur(12px)", 
-                  y: 30,
-                  transition: { duration: 0.4 }
-                }}
+                viewport={{ once: true, amount: 0.15 }}
+                exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
                 className={`${styles.galleryItem} ${styles[photo.aspect]}`}
               >
                 <span className={`${styles.photoTypeTag} text-caption-mono`}>
                   {photo.type === "manipulated" ? "INTERVENIDA" : "CAPTURA DIRECTA"}
                 </span>
                 <TiltCard intensity={6} enableSheen={true} className={styles.photoCard}>
-                  <img src={photo.src} alt={photo.title} className={styles.photoImg} />
+                  <img loading="lazy" decoding="async" src={photo.src} alt={photo.title} className={styles.photoImg} />
                   <div className={styles.shutterOverlay} />
                 </TiltCard>
               </motion.div>

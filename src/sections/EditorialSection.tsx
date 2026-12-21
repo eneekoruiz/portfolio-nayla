@@ -1,32 +1,7 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import MagazineReader from "../components/MagazineReader";
 import styles from "./EditorialSection.module.css";
 
-// Import magazine mockup assets
-import mock1 from "../assets/revista mockup 1-3.png";
-import mock2 from "../assets/3_1.png";
-import mock3 from "../assets/Magazine-Mockup-Presentation-vol9.png";
-import mock4 from "../assets/2.png";
-
-const slides = [
-  { id: 1, src: mock1, label: "Revista Mockup I · Spreads Abiertos" },
-  { id: 2, src: mock2, label: "Detalle Editorial II · Portada/Páginas" },
-  { id: 3, src: mock3, label: "Presentación Revista III · Perspectiva" },
-  { id: 4, src: mock4, label: "Páginas Interiores IV · Composición" }
-];
-
 export default function EditorialSection() {
-  const [current, setCurrent] = useState(0);
-
-  const nextSlide = () => {
-    setCurrent((prev) => (prev + 1) % slides.length);
-  };
-
-  const prevSlide = () => {
-    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
-  };
-
   return (
     <section id="editorial" className={styles.editorialSection}>
       <div className={styles.container}>
@@ -93,47 +68,7 @@ export default function EditorialSection() {
           </div>
         </div>
 
-        {/* Interactive Slideshow Showcase with progress bar */}
-        <div className={styles.sliderSection}>
-          <div className={styles.sliderHeader}>
-            <span className="text-caption-mono">REVISTA MAQUETAS (INTERACTIVO)</span>
-            <div className={styles.controls}>
-              <button className={styles.controlBtn} onClick={prevSlide} aria-label="Previous Spread">
-                <ChevronLeft size={20} />
-              </button>
-              <span className={styles.counter}>{current + 1} / {slides.length}</span>
-              <button className={styles.controlBtn} onClick={nextSlide} aria-label="Next Spread">
-                <ChevronRight size={20} />
-              </button>
-            </div>
-          </div>
-
-          <div className={styles.viewport}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current}
-                initial={{ opacity: 0, x: 70 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -70 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className={styles.slideFrame}
-              >
-                <img src={slides[current].src} alt={slides[current].label} className={styles.slideImage} />
-                <div className={styles.slideCaption}>
-                  <span className="text-caption-mono">{slides[current].label}</span>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-            
-            {/* Editorial Horizontal Progress Bar */}
-            <div className={styles.progressBar}>
-              <div 
-                className={styles.progressFill} 
-                style={{ width: `${((current + 1) / slides.length) * 100}%` }}
-              />
-            </div>
-          </div>
-        </div>
+        <MagazineReader />
       </div>
     </section>
   );
