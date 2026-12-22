@@ -1,6 +1,7 @@
 import { MotionConfig } from "framer-motion";
 import useSmoothScroll from "./hooks/useSmoothScroll";
 import Navigation from "./components/Navigation";
+import Ambient from "./components/Ambient";
 
 // Import Sections
 import HeroSection from "./sections/HeroSection";
@@ -20,14 +21,15 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Background SVG Grain Noise */}
+      {/* Luz de fondo por capítulos y grano de película */}
+      <Ambient />
       <div className="noise-overlay" />
 
       {/* Persistent Navigation Bar */}
       <Navigation />
 
       {/* Main Sections Layout */}
-      <main>
+      <main className="main-stage">
         <HeroSection />
         <TransitionEyeSection />
         <WorkIndexSection />

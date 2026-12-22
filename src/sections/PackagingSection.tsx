@@ -16,6 +16,7 @@ import r2 from "../assets/Recurso 2.png";
 import r4 from "../assets/Recurso 4.png";
 import r5 from "../assets/Recurso 5.png";
 import hygs from "../assets/hygs.png";
+import RevealTitle from "../components/RevealTitle";
 
 const greekStamps = [
   { id: "s1", src: r2, name: "Marca de Alfarero", size: "small" },
@@ -38,9 +39,7 @@ export default function PackagingSection() {
         {/* Quote Block Page 10 */}
         <div className={styles.quoteBlock}>
           <span className="text-caption-mono">DISEÑO DE EMPAQUE</span>
-          <h2 className="text-display" style={{ marginTop: "0.5rem" }}>
-            “Diseñar un envase es hacer que algo hable antes de abrirse.”
-          </h2>
+          <RevealTitle className="text-display" style={{ marginTop: "0.5rem" }} text="“Diseñar un envase es hacer que algo hable antes de abrirse.”" />
         </div>
 
         {/* Narrative & Showcase Grid */}

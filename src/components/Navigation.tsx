@@ -23,22 +23,19 @@ export default function Navigation() {
   useScrollLock(isOpen);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + window.innerHeight / 3;
-      for (const section of sections) {
-        const element = document.getElementById(section.id);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(section.id);
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    // La sección que ocupa el tercio superior de la pantalla es la activa. Con
+    // un observador no se leen posiciones del DOM en cada evento de scroll.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setActiveSection(entry.target.id);
+      },
+      { rootMargin: "-33% 0px -66% 0px" },
+    );
+    for (const section of sections) {
+      const element = document.getElementById(section.id);
+      if (element) observer.observe(element);
+    }
+    return () => observer.disconnect();
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -51,16 +48,18 @@ export default function Navigation() {
     <>
       <nav className={styles.navbar}>
         <div className={styles.navContainer}>
-          <div className={styles.logo} onClick={() => scrollToSection("hero")}>
+          <button type="button" className={styles.logo} onClick={() => scrollToSection("hero")} aria-label="Nayla Aguado, volver al inicio">
             <span className={styles.logoText}>NAYLA AGUADO</span>
             <span className={styles.logoYear}>· 2025</span>
-          </div>
+          </button>
           
           <div className={styles.desktopLinks}>
             {sections.map((sec) => (
               <button
                 key={sec.id}
+                type="button"
                 onClick={() => scrollToSection(sec.id)}
+                aria-current={activeSection === sec.id ? "true" : undefined}
                 className={`${styles.navLink} ${activeSection === sec.id ? styles.active : ""}`}
               >
                 {sec.label}
@@ -75,7 +74,7 @@ export default function Navigation() {
             ))}
           </div>
 
-          <button className={styles.menuButton} onClick={() => setIsOpen(!isOpen)} aria-label="Toggle Menu">
+          <button type="button" className={styles.menuButton} onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={isOpen}>
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
@@ -93,7 +92,7 @@ export default function Navigation() {
             <div className={styles.mobileContainer}>
               <div className={styles.mobileNavHeader}>
                 <span className={styles.logoText}>NAYLA AGUADO</span>
-                <button className={styles.closeButton} onClick={() => setIsOpen(false)}>
+                <button type="button" className={styles.closeButton} onClick={() => setIsOpen(false)} aria-label="Cerrar menú">
                   <X size={28} />
                 </button>
               </div>

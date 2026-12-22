@@ -7,7 +7,7 @@
   
   --text-primary: hsl(0, 0%, 94%);
   --text-secondary: hsl(240, 4%, 65%);
-  --text-muted: hsl(240, 4%, 45%);
+  --text-muted: hsl(240, 4%, 58%); /* 4.5:1 o más sobre los fondos oscuros */
   
   --accent-blue: hsl(206, 90%, 48%);
   --accent-blue-glow: hsla(206, 90%, 48%, 0.3);

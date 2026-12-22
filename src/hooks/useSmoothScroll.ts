@@ -7,8 +7,23 @@ let active: Lenis | null = null;
 export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  if (active) active.scrollTo(el, { force: true });
-  else el.scrollIntoView({ behavior: 'smooth' });
+  if (!active) {
+    el.scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+  const lenis = active;
+  // Lazy images above the target load while the page travels and push the
+  // section down: when the trip ends, aim again until it is really there.
+  const go = (attempt: number) =>
+    lenis.scrollTo(el, {
+      force: true,
+      duration: attempt === 0 ? undefined : 0.6,
+      onComplete: () => {
+        const off = el.getBoundingClientRect().top;
+        if (Math.abs(off) > 2 && attempt < 3 && active === lenis) go(attempt + 1);
+      },
+    });
+  go(0);
 }
 
 /** Congela el fondo mientras hay un menú o un modal abierto. */
