@@ -11,7 +11,10 @@
 html, body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
+  /* clip, no hidden: con hidden el body pasa a ser contenedor de scroll y
+     position: sticky deja de funcionar (sobre todo en iOS). */
   overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -98,3 +101,9 @@ html.lenis {
   }
 }
 
+
+/* El contenido va por encima de la capa ambiental fija. */
+.main-stage {
+  position: relative;
+  z-index: 1;
+}

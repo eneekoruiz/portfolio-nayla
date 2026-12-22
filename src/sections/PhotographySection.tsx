@@ -13,6 +13,7 @@ import raw2 from "../assets/IMG_1101.webp";
 import raw3 from "../assets/000ad2d9-c484-433d-b699-e5051ace51aa.webp";
 
 import elementosPortfolio1 from "../assets/elementos portfolio_1.webp"; // Backdrop element
+import RevealTitle from "../components/RevealTitle";
 
 const photoCategories = {
   all: [
@@ -47,9 +48,7 @@ export default function PhotographySection() {
         {/* Quote Block Page 8 */}
         <div className={styles.titleWrapper}>
           <span className="text-caption-mono">FOTOGRAFÍA & RETOQUE</span>
-          <h2 className="text-display" style={{ marginTop: "0.5rem" }}>
-            “Hay imágenes que quieren incendiar, y otras que basta con respirar.”
-          </h2>
+          <RevealTitle className="text-display" style={{ marginTop: "0.5rem" }} text="“Hay imágenes que quieren incendiar, y otras que basta con respirar.”" />
         </div>
 
         {/* Narrative & Filter Grid */}

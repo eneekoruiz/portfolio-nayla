@@ -1,129 +1,160 @@
 import { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, transform, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import styles from "./HeroSection.module.css";
 
-// Import assets
-import elementosPortfolio from "../assets/elementos portfolio.webp";
+import ilustracionOjo from "../assets/Ilustración_sin_título.webp";
 import fotoPortfolio from "../assets/foto de portfolio.webp";
 import imgProfile from "../assets/IMG_4559.webp";
 
-export default function HeroSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
+const EASE = [0.16, 1, 0.3, 1] as const;
 
-  // Mouse coordinate tracker for background inertia parallax
+/**
+ * Apertura de película: las bandas negras se retiran, el nombre sube desde
+ * detrás de una máscara y el ojo de fondo se acerca despacio. Al bajar, la
+ * cámara se aleja del título y deja paso al ojo de la sección siguiente.
+ */
+export default function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const titleY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "-18%"]);
+  // A function keeps the opacity on the main thread (see TransitionEyeSection).
+  const fade = transform([0, 0.12, 0.7], [1, 1, reduce ? 1 : 0]);
+  const titleOpacity = useTransform(scrollYProgress, (v) => fade(v));
+  const titleScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.06]);
+  const backdropY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "22%"]);
+  const collageY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "-30%"]);
+
+  // Mouse inertia for the photographs only, on precise pointers.
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+  const spring = { damping: 40, stiffness: 180, mass: 1 };
+  const smoothX = useSpring(mouseX, spring);
+  const smoothY = useSpring(mouseY, spring);
+  const frontX = useTransform(smoothX, [-0.5, 0.5], [-26, 26]);
+  const frontY = useTransform(smoothY, [-0.5, 0.5], [-18, 18]);
+  const backX = useTransform(smoothX, [-0.5, 0.5], [18, -18]);
+  const backY = useTransform(smoothY, [-0.5, 0.5], [12, -12]);
 
-  const springConfig = { damping: 40, stiffness: 200, mass: 1 };
-  const smoothMouseX = useSpring(mouseX, springConfig);
-  const smoothMouseY = useSpring(mouseY, springConfig);
-
-  // Translate mouse offsets into pixel translations for parallax depth layers
-  const xLayer1 = useTransform(smoothMouseX, [-0.5, 0.5], [-35, 35]);
-  const yLayer1 = useTransform(smoothMouseY, [-0.5, 0.5], [-35, 35]);
-
-  const xLayer2 = useTransform(smoothMouseX, [-0.5, 0.5], [45, -45]);
-  const yLayer2 = useTransform(smoothMouseY, [-0.5, 0.5], [45, -45]);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    // Normalized coordinates between -0.5 and 0.5
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(x);
-    mouseY.set(y);
+  const handlePointerMove = (event: React.PointerEvent) => {
+    if (event.pointerType !== "mouse" || !sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    mouseX.set((event.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((event.clientY - rect.top) / rect.height - 0.5);
   };
-
-  const handleMouseLeave = () => {
+  const handlePointerLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
   };
 
+  const rise = (delay: number) => ({
+    initial: reduce ? { opacity: 0 } : { y: "112%" },
+    animate: reduce ? { opacity: 1 } : { y: "0%" },
+    transition: { delay, duration: reduce ? 0.4 : 1.25, ease: EASE },
+  });
+
   return (
-    <section 
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      id="hero" 
+    <section
+      ref={sectionRef}
+      id="hero"
       className={styles.heroSection}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
     >
-      {/* Parallax Mouse-Inertia Background Graphics */}
-      <div className={styles.backgroundGraphics}>
-        <motion.div style={{ x: xLayer1, y: yLayer1 }} className={styles.bgGraphic1}>
-          <img src={elementosPortfolio} alt="" />
-        </motion.div>
-        
-        <motion.div style={{ x: xLayer2, y: yLayer2 }} className={styles.bgGraphic2}>
-          <img src={elementosPortfolio} alt="" />
-        </motion.div>
-      </div>
+      <motion.div className={styles.backdrop} style={{ y: backdropY }} aria-hidden="true">
+        <motion.img
+          src={ilustracionOjo}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          initial={reduce ? false : { scale: 1.16, opacity: 0 }}
+          animate={{ scale: 1.04, opacity: 1 }}
+          transition={{ duration: 2.8, ease: EASE }}
+        />
+      </motion.div>
+      <div className={styles.shade} aria-hidden="true" />
 
-      <div className={styles.contentContainer}>
-        {/* Left Side: Typography and Meta */}
-        <div className={styles.leftCol}>
-          <div className={styles.metaRow}>
-            <span className="text-caption-mono">PORTFOLIO VISUAL</span>
-            <span className={styles.divider}></span>
-            <span className="text-caption-mono">ESPAÑA · 2025</span>
-          </div>
-
+      {!reduce && (
+        <>
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className={styles.titleWrapper}
-          >
-            <h1 className="text-gothic-title">Nayla</h1>
-            <h1 className={`${styles.surname} text-display`}>Aguado</h1>
-          </motion.div>
-
+            className={`${styles.letterbox} ${styles.letterboxTop}`}
+            aria-hidden="true"
+            initial={{ scaleY: 1 }}
+            animate={{ scaleY: 0 }}
+            transition={{ delay: 0.35, duration: 1.4, ease: [0.76, 0, 0.24, 1] }}
+          />
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className={styles.descriptionWrapper}
-          >
-            <p className={`${styles.introText} text-body-clean`}>
-              Creadora visual e ilustradora digital enfocada en identidades filosas, editorial con ritmo y empaques con historia. Bienvenidos a un espacio donde la línea y el alma se encuentran sin pedir permiso.
-            </p>
-          </motion.div>
-        </div>
+            className={`${styles.letterbox} ${styles.letterboxBottom}`}
+            aria-hidden="true"
+            initial={{ scaleY: 1 }}
+            animate={{ scaleY: 0 }}
+            transition={{ delay: 0.35, duration: 1.4, ease: [0.76, 0, 0.24, 1] }}
+          />
+        </>
+      )}
 
-        {/* Right Side: Collage Offset Layout (Directly matching InDesign coordinates ratio) */}
-        <div className={styles.rightCol}>
-          <div className={styles.collageCanvas}>
-            {/* Collage Mockup (Width = 191pt, Height = 168pt, X = -102pt, Y = 62pt) */}
-            <motion.div
-              initial={{ opacity: 0, x: -30, y: 20 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ delay: 0.15, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className={styles.collageFrame}
-            >
-              <img src={fotoPortfolio} fetchPriority="high" alt="Collage de portfolio" className={styles.collageImg} />
-            </motion.div>
+      <motion.div className={styles.stage} style={{ y: titleY, opacity: titleOpacity, scale: titleScale }}>
+        <motion.div
+          className={styles.metaRow}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.1, duration: 0.9 }}
+        >
+          <span className="text-caption-mono">Portfolio visual</span>
+          <span className={styles.divider} />
+          <span className="text-caption-mono">España · 2025</span>
+        </motion.div>
 
-            {/* Profile Mockup (Width = 137pt, Height = 140pt, X = 109pt, Y = 48pt) */}
-            <motion.div
-              initial={{ opacity: 0, x: 30, y: -20 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ delay: 0.25, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className={styles.profileFrame}
-            >
-              <img src={imgProfile} alt="Perfil Nayla Aguado" className={styles.profileImg} />
-            </motion.div>
-          </div>
-        </div>
-      </div>
+        <h1 className={styles.title} aria-label="Nayla Aguado">
+          <span className={styles.line} aria-hidden="true">
+            <motion.span className={styles.firstName} {...rise(0.55)}>Nayla</motion.span>
+          </span>
+          <span className={styles.line} aria-hidden="true">
+            <motion.span className={styles.surname} {...rise(0.72)}>Aguado</motion.span>
+          </span>
+        </h1>
 
-      {/* Floating Scroll Indicator */}
+        <motion.p
+          className={`${styles.introText} text-body-clean`}
+          initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.25, duration: 0.9, ease: EASE }}
+        >
+          Creadora visual e ilustradora digital enfocada en identidades filosas, editorial con ritmo y empaques con historia. Bienvenidos a un espacio donde la línea y el alma se encuentran sin pedir permiso.
+        </motion.p>
+      </motion.div>
+
+      <motion.div className={styles.collage} style={{ y: collageY }}>
+        <motion.figure
+          className={styles.collageFrame}
+          style={{ x: backX, y: backY }}
+          initial={{ opacity: 0, rotate: reduce ? -5 : -12, y: reduce ? 0 : 60 }}
+          animate={{ opacity: 1, rotate: -5, y: 0 }}
+          transition={{ delay: 0.9, duration: 1.3, ease: EASE }}
+        >
+          <img src={fotoPortfolio} alt="Collage de trabajos de Nayla Aguado" className={styles.collageImg} />
+        </motion.figure>
+        <motion.figure
+          className={styles.profileFrame}
+          style={{ x: frontX, y: frontY }}
+          initial={{ opacity: 0, rotate: reduce ? 4 : 12, y: reduce ? 0 : 80 }}
+          animate={{ opacity: 1, rotate: 4, y: 0 }}
+          transition={{ delay: 1.05, duration: 1.3, ease: EASE }}
+        >
+          <img src={imgProfile} alt="Retrato de Nayla Aguado" className={styles.profileImg} />
+        </motion.figure>
+      </motion.div>
+
       <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
         className={styles.scrollIndicator}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.6 }}
+        transition={{ delay: 1.8, duration: 0.8 }}
+        aria-hidden="true"
       >
-        <span className="text-caption-mono">Desliza para explorar</span>
-        <div className={styles.scrollLine}></div>
+        <span className="text-caption-mono">Desliza para entrar</span>
+        <span className={styles.scrollLine} />
       </motion.div>
     </section>
   );

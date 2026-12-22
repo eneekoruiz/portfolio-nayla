@@ -11,6 +11,7 @@ import cinta1 from "../assets/cinta1.webp";
 import cinta2 from "../assets/cinta2.webp";
 import lata1 from "../assets/lata1.webp";
 import lata2 from "../assets/lata2.webp";
+import RevealTitle from "../components/RevealTitle";
 
 export default function BrandingSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -36,9 +37,7 @@ export default function BrandingSection() {
         {/* Quote Block */}
         <div className={styles.quoteBlock}>
           <span className="text-caption-mono">CREACIÓN DE MARCA</span>
-          <h2 className="text-display" style={{ marginTop: "0.5rem" }}>
-            “No es diseño, es declaración.”
-          </h2>
+          <RevealTitle className="text-display" style={{ marginTop: "0.5rem" }} text="“No es diseño, es declaración.”" />
           <p className={`${styles.quoteSubtitle} text-editorial-serif`}>
             Crear mi propia marca fue diseñar algo más que un logo: fue reducir mi visión a una forma.
           </p>

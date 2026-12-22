@@ -5,6 +5,7 @@ import styles from "./MerchSection.module.css";
 // Import merch assets
 import tshirt1 from "../assets/3.webp"; // Gato t-shirt mockup
 import tshirt2 from "../assets/3.2.webp"; // Oso t-shirt mockup
+import RevealTitle from "../components/RevealTitle";
 
 export default function MerchSection() {
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
@@ -31,9 +32,7 @@ export default function MerchSection() {
         {/* Quote Block Page 12 */}
         <div className={styles.quoteWrapper}>
           <span className="text-caption-mono">ROPA & DECLARACIÓN</span>
-          <h2 className={`${styles.gothicQuote} text-gothic-title`}>
-            “Ojalá me odies tanto como yo a ti.”
-          </h2>
+          <RevealTitle className={`${styles.gothicQuote} text-gothic-title`} text="“Ojalá me odies tanto como yo a ti.”" />
           <p className={`${styles.quoteLabel} text-body-clean`}>
             Esa frase es el eje. No busca caer bien, ni disfrazarse. Es directa, incómoda y — según para quién — hasta graciosa.
           </p>

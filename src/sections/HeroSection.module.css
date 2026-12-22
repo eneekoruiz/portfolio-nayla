@@ -1,80 +1,77 @@
 .heroSection {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   width: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   align-items: center;
-  justify-content: center;
-  padding: 100px var(--space-md) var(--space-xl);
-  background: radial-gradient(circle at 80% 20%, hsl(240, 10%, 6%) 0%, var(--bg-primary) 70%);
+  gap: var(--space-lg);
+  padding: 110px clamp(1.25rem, 5vw, 5rem) clamp(4rem, 9vh, 6rem);
   overflow: hidden;
+  isolation: isolate;
 }
 
-.backgroundGraphics {
+/* El ojo de fondo: oscuro, grande y lento. */
+.backdrop {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: -8% -4%;
+  z-index: -2;
+  will-change: transform;
+}
+
+.backdrop img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  opacity: 0.42;
+  filter: saturate(1.15) contrast(1.05);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 9, 0.92) 0%, rgba(5, 5, 9, 0.62) 46%, rgba(5, 5, 9, 0.28) 100%),
+    linear-gradient(0deg, rgba(5, 5, 9, 0.95) 0%, transparent 38%);
+}
+
+/* Bandas de cine que se retiran al abrir. */
+.letterbox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #030305;
+  z-index: 6;
   pointer-events: none;
-  z-index: 1;
+  will-change: transform;
 }
 
-.bgGraphic1 {
-  position: absolute;
-  top: 8%;
-  left: 3%;
-  opacity: 0.14;
-  width: 32%;
-  max-width: 440px;
+.letterboxTop {
+  top: 0;
+  transform-origin: 50% 0%;
 }
 
-.bgGraphic2 {
-  position: absolute;
-  bottom: 8%;
-  right: 3%;
-  opacity: 0.1;
-  width: 28%;
-  max-width: 380px;
-  transform: rotate(90deg);
+.letterboxBottom {
+  bottom: 0;
+  transform-origin: 50% 100%;
 }
 
-.bgGraphic1 img,
-.bgGraphic2 img {
-  width: 100%;
-  height: auto;
-  filter: grayscale(1) invert(0.2);
-}
-
-.contentContainer {
+.stage {
   position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1400px;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: var(--space-xl);
-  align-items: center;
-}
-
-@media (max-width: 1024px) {
-  .contentContainer {
-    grid-template-columns: 1fr;
-    gap: var(--space-xxl);
-  }
-}
-
-.leftCol {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  z-index: 3;
+  transform-origin: 0% 60%;
+  will-change: transform, opacity;
 }
 
 .metaRow {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  margin-bottom: var(--space-md);
+  margin-bottom: clamp(1rem, 3vh, 2rem);
 }
 
 .divider {
@@ -83,114 +80,100 @@
   background-color: var(--text-muted);
 }
 
+.title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  line-height: 0.86;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  /* Room for the gothic ascenders and descenders inside the mask. */
+  padding: 0.06em 0 0.1em;
+  margin: -0.06em 0 -0.1em;
+}
+
+.firstName,
 .surname {
-  margin-top: -1.8rem;
+  display: inline-block;
+  will-change: transform;
+}
+
+.firstName {
+  font-family: var(--font-gothic);
+  font-weight: 400;
+  font-size: clamp(5.5rem, 19vw, 17rem);
+  letter-spacing: -0.01em;
   color: var(--text-primary);
-  text-shadow: 0 0 50px rgba(255, 255, 255, 0.06);
+  text-shadow: 0 0 80px rgba(70, 90, 255, 0.25);
 }
 
-@media (max-width: 600px) {
-  .surname {
-    margin-top: -0.8rem;
-  }
-}
-
-.descriptionWrapper {
-  margin-top: var(--space-lg);
-  max-width: 580px;
+.surname {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9vw, 8.2rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-top: -0.12em;
 }
 
 .introText {
-  font-size: 1.1rem;
+  margin-top: clamp(1.25rem, 4vh, 2.5rem);
+  max-width: 520px;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
   line-height: var(--lh-body);
   color: var(--text-secondary);
-  font-weight: var(--weight-light);
 }
 
-/* Offset Collage Canvas (Strictly matching InDesign coordinates) */
-.rightCol {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-.collageCanvas {
+/* Dos fotografías como fotogramas sueltos sobre la mesa. */
+.collage {
   position: relative;
-  width: 100%;
-  max-width: 520px;
-  height: 400px;
-  margin: 0 auto;
+  z-index: 2;
+  height: min(62vh, 560px);
+  will-change: transform;
 }
 
-@media (max-width: 1024px) {
-  .collageCanvas {
-    max-width: 480px;
-    height: 380px;
-  }
-}
-
-@media (max-width: 600px) {
-  .collageCanvas {
-    max-width: 320px;
-    height: 280px;
-  }
+.collageFrame,
+.profileFrame {
+  position: absolute;
+  margin: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .collageFrame {
-  position: absolute;
-  width: 56%;
-  height: 78%;
-  left: 2%;
-  bottom: 5%;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-secondary);
-  z-index: 2;
-  transition: transform var(--transition-slow);
-}
-
-.collageFrame:hover {
-  transform: scale(1.025) translateY(-2px);
-  z-index: 4;
-}
-
-.collageImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: contrast(1.04) brightness(0.96) grayscale(0.15);
-  display: block;
+  width: 70%;
+  aspect-ratio: 4 / 3;
+  left: 0;
+  top: 18%;
 }
 
 .profileFrame {
-  position: absolute;
   width: 46%;
-  height: 68%;
+  aspect-ratio: 3 / 4;
   right: 2%;
-  top: 5%;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.85);
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-tertiary);
-  z-index: 3;
-  transition: transform var(--transition-slow);
+  top: 2%;
 }
 
-.profileFrame:hover {
-  transform: scale(1.04) translate(-4px, -4px);
-  z-index: 4;
-}
-
+.collageImg,
 .profileImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.15) brightness(0.95);
   display: block;
+}
+
+.collageImg {
+  filter: contrast(1.04) brightness(0.92) grayscale(0.1);
+}
+
+.profileImg {
+  filter: grayscale(1) contrast(1.15) brightness(0.95);
 }
 
 .scrollIndicator {
@@ -202,12 +185,61 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-xs);
-  opacity: 0.55;
   pointer-events: none;
+  z-index: 3;
 }
 
 .scrollLine {
   width: 1px;
   height: 50px;
   background: linear-gradient(to bottom, var(--text-primary), transparent);
+  transform-origin: 50% 0%;
+  animation: scroll-cue 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); opacity: 1; }
+  55% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .heroSection {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: var(--space-md);
+    padding-top: 96px;
+  }
+
+  .shade {
+    background:
+      linear-gradient(180deg, rgba(5, 5, 9, 0.55) 0%, rgba(5, 5, 9, 0.78) 55%, rgba(5, 5, 9, 0.96) 100%);
+  }
+
+  .collage {
+    height: 34vh;
+    max-width: 420px;
+    width: 100%;
+    justify-self: end;
+  }
+
+  .collageFrame {
+    width: 62%;
+    top: 22%;
+  }
+
+  .profileFrame {
+    width: 38%;
+  }
+
+  /* En el móvil las fotos ocupan ese hueco; el gesto de deslizar ya se sabe. */
+  .scrollIndicator {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollLine {
+    animation: none;
+  }
 }

@@ -1,5 +1,6 @@
 import MagazineReader from "../components/MagazineReader";
 import styles from "./EditorialSection.module.css";
+import RevealTitle from "../components/RevealTitle";
 
 export default function EditorialSection() {
   return (
@@ -8,9 +9,7 @@ export default function EditorialSection() {
         {/* Quote Block Page 14 */}
         <div className={styles.quoteBlock}>
           <span className="text-caption-mono">DISEÑO EDITORIAL</span>
-          <h2 className="text-display" style={{ marginTop: "0.5rem" }}>
-            “Parecía simple, entro a jugar y pesaba más de lo que creías, diseñada para quedarse.”
-          </h2>
+          <RevealTitle className="text-display" style={{ marginTop: "0.5rem" }} text="“Parecía simple, entro a jugar y pesaba más de lo que creías, diseñada para quedarse.”" />
         </div>
 
         {/* Narrative & Layout Grid */}

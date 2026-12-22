@@ -57,12 +57,14 @@ export default function WorkIndexSection() {
 
           <div className={styles.listContainer}>
             {indexItems.map((item) => (
-              <div
+              <button
+                type="button"
                 key={item.id}
                 className={styles.listItem}
                 onMouseEnter={() => setHoveredItem(item)}
                 onMouseLeave={() => setHoveredItem(null)}
                 onClick={() => scrollToSection(item.id)}
+                aria-label={`${item.num}. ${item.title.toLowerCase()}, ${item.tag.toLowerCase()}`}
               >
                 <div className={styles.itemMain}>
                   <span className={styles.itemNum}>{item.num}</span>
@@ -70,9 +72,9 @@ export default function WorkIndexSection() {
                 </div>
                 <div className={styles.itemMeta}>
                   <span className="text-caption-mono">{item.tag}</span>
-                  <span className={styles.arrow}>→</span>
+                  <span className={styles.arrow} aria-hidden="true">→</span>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
