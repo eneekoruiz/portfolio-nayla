@@ -1,5 +1,6 @@
 import { MotionConfig } from "framer-motion";
-import useSmoothScroll from "./hooks/useSmoothScroll";
+import { useEffect } from "react";
+import useSmoothScroll, { scrollToId } from "./hooks/useSmoothScroll";
 import Navigation from "./components/Navigation";
 import Ambient from "./components/Ambient";
 
@@ -18,6 +19,14 @@ import ContactCvSection from "./sections/ContactCvSection";
 export default function App() {
   // Initialize Lenis smooth scroll
   useSmoothScroll();
+
+  // Un enlace como /#editorial abre la página directamente en esa sección
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = window.setTimeout(() => scrollToId(id), 400);
+    return () => window.clearTimeout(t);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
